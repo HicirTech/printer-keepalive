@@ -1,4 +1,5 @@
-# Keeps the Canon TS5300 printer (172.16.50.212, 2.4 GHz Wi-Fi) active on container-host (CT 200).
+# Keeps the Canon TS5300 printer (2.4 GHz Wi-Fi) active, from container-host (CT 200).
+# Its address comes from the Komodo variable PRINTER_HOST.
 # After standby the printer can stay off the network until its power is cut, and Canon gives no way to turn standby
 # off. keepalive.py asks for its status over IPP every 30 s; that is read-only and never prints or uses ink.
 # The log shows when the printer drops off and returns. The container is unhealthy while the printer does not answer.
@@ -13,7 +14,7 @@ services:
     user: "65534:65534"
     command: ["python", "/app/keepalive.py"]
     environment:
-      PRINTER_HOST: 172.16.50.212
+      PRINTER_HOST: ${PRINTER_HOST:?set PRINTER_HOST from the Komodo variable PRINTER_HOST}
       INTERVAL_SECONDS: "30"
       TZ: Pacific/Auckland
     volumes:

@@ -17,7 +17,9 @@ It cannot revive a printer that is already off the network. That still takes a p
 ## Deploy
 
 Komodo runs `compose.yaml` as the stack `printer-keepalive` on CT 200. The stack is declared in
-`HicirTech/homelab-stacks`, `komodo/stacks.toml`. After a change to `keepalive.py` press Deploy, then Restart.
+`HicirTech/homelab-stacks`, `komodo/stacks.toml`, and takes the printer's address from the Komodo variable
+`PRINTER_HOST`. After a change to the variable press Deploy. After a change to `keepalive.py` press Deploy, then
+Restart.
 
 ## Test
 
