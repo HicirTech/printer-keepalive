@@ -1,0 +1,24 @@
+# Keeps the Canon TS5300 printer (172.16.50.212, 2.4 GHz Wi-Fi) active on container-host (CT 200).
+# After standby the printer can stay off the network until its power is cut, and Canon gives no way to turn standby
+# off. keepalive.py asks for its status over IPP every 30 s; that is read-only and never prints or uses ink.
+# The log shows when the printer drops off and returns. The container is unhealthy while the printer does not answer.
+# It cannot revive a printer that is already off the network: that still takes a power cycle.
+# After a change to keepalive.py press Deploy, which pulls it, then Restart, which loads it.
+services:
+  keepalive:
+    image: python:3.14.11-alpine@sha256:d7ffdb684990c390c2d3c08cbafabc1083317c7ceb441fb85766e511a0825e72
+    container_name: printer-keepalive
+    restart: unless-stopped
+    init: true
+    user: "65534:65534"
+    command: ["python", "/app/keepalive.py"]
+    environment:
+      PRINTER_HOST: 172.16.50.212
+      INTERVAL_SECONDS: "30"
+      TZ: Pacific/Auckland
+    volumes:
+      - ./keepalive.py:/app/keepalive.py:ro
+    healthcheck:
+      test: ["CMD-SHELL", "find /tmp/last-answer -mmin -2 | grep -q ."]
+      interval: 30s
+      retries: 1
